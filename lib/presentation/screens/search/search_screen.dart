@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jpnp/presentation/providers/search_provider.dart';
+import 'package:jpnp/presentation/screens/word_detail/word_detail_screen.dart';
 import 'package:jpnp/presentation/widgets/vocabulary_list_item.dart';
 
 class SearchScreen extends ConsumerWidget {
@@ -47,7 +48,12 @@ class SearchScreen extends ConsumerWidget {
                     return VocabularyListItem(
                       vocabulary: results[index],
                       onTap: () {
-                        // TODO: Navigate to vocabulary detail screen
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => WordDetailScreen(vocabulary: results[index]),
+                          ),
+                        );
                       },
                     );
                   },
